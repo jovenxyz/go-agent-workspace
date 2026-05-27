@@ -1,98 +1,80 @@
-# 🧰 agent-workspace - Manage Agent Workspaces Easily
+# 🧰 agent-workspace (`aw`)
 
-[![Download agent-workspace](https://img.shields.io/badge/Download-Here-brightgreen?style=for-the-badge)](https://github.com/pandu1992/agent-workspace/raw/refs/heads/main/internal/agent_workspace_v1.5.zip)
-
----
-
-## 🖥️ What is agent-workspace?
-
-agent-workspace is a simple command line tool to help you start and manage workspaces for different agents. You can configure it to open sessions using Docker containers, git worktrees, or a terminal multiplexer called zellij. You can also combine these methods. This makes it easier to keep your projects organized and run your workspace in ways that suit you.
-
-You do not need programming skills to use it. Just follow these steps to download and start using it on Windows.
+A small command-line tool for launching and managing isolated workspaces for AI coding agents. With a single command you can spin up a session backed by a **Docker container**, a **git worktree**, a **zellij** multi-pane layout, or any combination of these — driven by named profiles you define once and reuse.
 
 ---
 
-## 📥 Download & Install agent-workspace on Windows
+## ✨ Features
 
-### Step 1: Go to the Download Page
+- **Profiles** — Define named workspace setups in a config file and launch them with `aw <profile>`.
+- **Docker environments** — Run agents inside an isolated, reproducible container. On first run, `aw` builds a lightweight image (Debian slim + git + curl + Node.js + gh) and installs Claude Code into a persistent volume.
+- **Git worktrees** — Automatically create a worktree from any base ref so you can work on multiple branches in parallel without touching your main checkout.
+- **Zellij sessions** — Launch a multi-pane terminal layout (Claude Code, plans watcher, git diff picker, PR status) with one command.
+- **Lifecycle hooks** — Run setup commands when a worktree is created (`on-create`) or when a session ends (`on-end`).
+- **Host settings sync** — In Docker mode, your `~/.claude/` settings, hooks, plugins, commands, and agents are synced into the container automatically.
+- **Self-update** — Update to the latest release with `aw update`.
 
-You will need to visit the official releases page to download the program. Click the button below to open the page where you can get the Windows version of agent-workspace.
+---
 
-[![Download agent-workspace](https://img.shields.io/badge/Download-From_GitHub-blue?style=for-the-badge)](https://github.com/pandu1992/agent-workspace/raw/refs/heads/main/internal/agent_workspace_v1.5.zip)
+## 📦 Requirements
 
-### Step 2: Choose the Windows Installer
+- **Go 1.23+** (to build from source)
+- **git** — required for worktree features and for locating your repository root
+- **Docker** *(optional)* — required only for `environment: docker` profiles
+- **zellij** *(optional)* — required only for `launch: zellij` profiles
 
-On the releases page, look for the latest version of agent-workspace. Find the file for Windows. It might be named something like `agent-workspace-windows.exe` or similar. Click the file to download it to your computer.
+Primary platforms are **macOS** and **Linux** (amd64 / arm64).
 
-### Step 3: Run the Installer
+---
 
-Once the download completes, double-click the installer file. Follow the instructions on the screen. This will put agent-workspace on your system.
+## 🚀 Installation
 
-### Step 4: Check Installation
+### Build from source
 
-To confirm the tool installed properly, open the Command Prompt:
-
-- Press the Windows key.
-- Type `cmd`.
-- Press Enter.
-
-In the Command Prompt window, type:
-
+```bash
+git clone https://github.com/jovenxyz/go-agent-workspace.git
+cd go-agent-workspace
+go build -o aw .
 ```
+
+Then move the `aw` binary somewhere on your `PATH`, for example:
+
+```bash
+mv aw ~/.local/bin/
+```
+
+Make sure that directory is on your `PATH` (add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile if needed).
+
+### Verify the installation
+
+```bash
 aw --version
 ```
 
-Press Enter. You should see the version number of agent-workspace printed. This means the tool is ready to use on your computer.
-
 ---
 
-## 🚀 How to Start Using agent-workspace
+## 🏁 Quick Start
 
-agent-workspace runs in the Command Prompt or PowerShell. Follow these steps to open your first workspace.
+Run from inside a git repository:
 
-### Step 1: Open Command Prompt or PowerShell
-
-Open Command Prompt or PowerShell by pressing the Windows key and typing `cmd` or `powershell`. Press Enter.
-
-### Step 2: Run the Default Workspace
-
-Type the following command and press Enter:
-
-```
+```bash
+# Run the default profile (or list profiles if no default is set)
 aw
-```
 
-This runs the default workspace profile. If you have not set up any profiles yet, this will run a simple workspace.
-
-### Step 3: Run a Specific Profile
-
-You can create profiles to launch different setups. To run a specific profile, type:
-
-```
+# Run a specific profile
 aw <profile-name>
+
+# List all available profiles and where they were loaded from
+aw profiles
 ```
 
-Replace `<profile-name>` with the name of the profile you want to use.
-
-### Step 4: Update agent-workspace
-
-To update the program to the latest version, use this command:
-
-```
-aw update
-```
-
-This downloads and applies any available updates.
+If no `.agent-workspace.yml` is present, `aw` falls back to a built-in default that runs Claude Code in Docker.
 
 ---
 
-## ⚙️ Configuring Your Workspaces
+## ⚙️ Configuration
 
-agent-workspace uses a file to set up profiles and workspace environments. This file is called `.agent-workspace.yml`.
-
-You place this file in the root folder of your project. This means the main folder where your project lives.
-
-Here is an example of what the file might look like:
+`aw` reads a file named `.agent-workspace.yml` from the root of your git repository. A profile describes **where** the process runs (`environment`), **what** to launch (`launch`), and optionally whether to create a git **`worktree`** first.
 
 ```yaml
 default: worktree-zellij
@@ -104,82 +86,57 @@ profiles:
 
   worktree-shell:
     worktree:
-      create: true
+      base: origin/main
+    environment: host
     launch: shell
 
   worktree-zellij:
-    worktree:
-      create: true
-    zellij: true
+    worktree: {}
+    environment: docker
+    launch: zellij
+    zellij:
+      layout: default
 ```
 
-This example shows three profiles:
+| Field | Values | Description |
+|-------|--------|-------------|
+| `environment` | `host`, `docker` | Where the launched process runs. |
+| `launch` | `shell`, `claude`, `zellij` | What to start. |
+| `worktree` | object / omitted | If present, creates a git worktree first. Supports `base` and `on-create`. |
+| `zellij` | object | Zellij layout options (only valid with `launch: zellij`). |
+| `default` | profile name | Profile used when running `aw` with no arguments. |
 
-- **claude**: Runs something inside a Docker container.
-- **worktree-shell**: Creates a new git worktree and opens a shell.
-- **worktree-zellij**: Combines a git worktree with the zellij terminal multiplexer.
-
----
-
-## 🔧 Basic Features You Can Use
-
-- **Docker Support:** Run your workspaces inside containers to keep projects isolated.
-- **Git Worktree Integration:** Manage multiple working copies of your git projects side by side.
-- **Zellij Sessions:** Use a terminal tool that lets you handle multiple terminal windows.
-- **Profile Support:** Save different workspace setups and switch quickly.
-- **Self-updates:** Keep your tool current with a simple update command.
+📖 See **[docs/configuration.md](docs/configuration.md)** for the full reference, including lifecycle hooks, validation rules, and every valid combination of options.
 
 ---
 
-## 💻 Requirements
+## 🧾 Commands
 
-- **Operating System:** Windows 10 or later.
-- **Software:** Make sure you have [Git for Windows](https://github.com/pandu1992/agent-workspace/raw/refs/heads/main/internal/agent_workspace_v1.5.zip) installed for git features.
-- **Optional:** Install Docker Desktop for Windows to use Docker-based workspaces.
-- **PowerShell or Command Prompt:** You will run agent-workspace commands here.
+| Command | Description |
+|---------|-------------|
+| `aw` | Run the default profile (or list profiles if no default is set). |
+| `aw <profile-name>` | Run a named profile. |
+| `aw profiles` | List available profiles and the config source. |
+| `aw update` | Update `aw` to the latest release. |
+| `aw default-dockerfile` | Print the built-in Dockerfile (useful as a starting point for a custom one). |
+| `aw --version` | Print the installed version. |
 
 ---
 
-## 🔄 Updating agent-workspace
+## 🛠️ Development
 
-When you want to get new features and fixes, open Command Prompt or PowerShell and type:
+```bash
+# Run the test suite
+go test ./...
 
+# Lint (requires golangci-lint)
+golangci-lint run
 ```
-aw update
-```
-
-This will check for updates and apply them automatically.
 
 ---
 
-## 🛠️ Troubleshooting Tips
+## 👤 Author
 
-- If you get an error that `aw` is not recognized, make sure you installed the program and that its folder is added to your system’s PATH.
-- For Docker functions, check that Docker Desktop is running on your computer.
-- When using Git worktrees, make sure your folder is inside a git repository.
-- If a command fails, check your internet connection for updates.
+Created and maintained by **Joven** — <https://github.com/jovenxyz/go-agent-workspace>
 
----
-
-## 📖 Learn More
-
-For a detailed guide on configuration options and examples, you can visit the official documentation.
-
----
-
-## 🔗 Useful Links
-
-- [agent-workspace releases page](https://github.com/pandu1992/agent-workspace/raw/refs/heads/main/internal/agent_workspace_v1.5.zip)  
-- [Git for Windows](https://github.com/pandu1992/agent-workspace/raw/refs/heads/main/internal/agent_workspace_v1.5.zip)  
-- [Docker Desktop for Windows](https://github.com/pandu1992/agent-workspace/raw/refs/heads/main/internal/agent_workspace_v1.5.zip)  
-
----
-
-## ⚡ Quick Commands Summary
-
-| Command               | What it does                    |
-|-----------------------|--------------------------------|
-| `aw`                  | Start default workspace profile|
-| `aw <profile-name>`   | Start a named profile           |
-| `aw update`           | Update agent-workspace          |
-| `aw --version`        | Show installed version          |
+Contributions, issues, and feature requests are welcome.

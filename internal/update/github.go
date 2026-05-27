@@ -8,8 +8,8 @@ import (
 )
 
 const (
-	repoOwner = "hiragram"
-	repoName  = "agent-workspace"
+	repoOwner = "jovenxyz"
+	repoName  = "go-agent-workspace"
 )
 
 // ReleaseInfo holds the relevant fields from a GitHub release.

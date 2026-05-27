@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/hiragram/agent-workspace/internal/docker"
+	"github.com/jovenxyz/go-agent-workspace/internal/docker"
 )
 
 // MountOptions contains the parameters needed to construct Docker mounts.

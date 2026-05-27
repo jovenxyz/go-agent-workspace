@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-REPO="hiragram/agent-workspace"
+REPO="jovenxyz/go-agent-workspace"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 COMMAND_NAME="aw"
 

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hiragram/agent-workspace/internal/docker"
+	"github.com/jovenxyz/go-agent-workspace/internal/docker"
 )
 
 func newTestOpts(homeDir, workDir string) MountOptions {

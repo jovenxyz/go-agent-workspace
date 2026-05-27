@@ -1,4 +1,4 @@
-module github.com/hiragram/agent-workspace
+module github.com/jovenxyz/go-agent-workspace
 
 go 1.23
 

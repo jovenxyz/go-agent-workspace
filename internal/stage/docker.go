@@ -9,11 +9,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/hiragram/agent-workspace/internal/config"
-	"github.com/hiragram/agent-workspace/internal/docker"
-	"github.com/hiragram/agent-workspace/internal/image"
-	"github.com/hiragram/agent-workspace/internal/mount"
-	"github.com/hiragram/agent-workspace/internal/pipeline"
+	"github.com/jovenxyz/go-agent-workspace/internal/config"
+	"github.com/jovenxyz/go-agent-workspace/internal/docker"
+	"github.com/jovenxyz/go-agent-workspace/internal/image"
+	"github.com/jovenxyz/go-agent-workspace/internal/mount"
+	"github.com/jovenxyz/go-agent-workspace/internal/pipeline"
 )
 
 const (

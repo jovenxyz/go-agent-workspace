@@ -7,9 +7,9 @@ import (
 	"os/exec"
 	"syscall"
 
-	"github.com/hiragram/agent-workspace/internal/docker"
-	"github.com/hiragram/agent-workspace/internal/pipeline"
-	"github.com/hiragram/agent-workspace/internal/profile"
+	"github.com/jovenxyz/go-agent-workspace/internal/docker"
+	"github.com/jovenxyz/go-agent-workspace/internal/pipeline"
+	"github.com/jovenxyz/go-agent-workspace/internal/profile"
 )
 
 // ShellLauncher opens a shell in the workspace.

@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/hiragram/agent-workspace/internal/pipeline"
-	"github.com/hiragram/agent-workspace/internal/profile"
+	"github.com/jovenxyz/go-agent-workspace/internal/pipeline"
+	"github.com/jovenxyz/go-agent-workspace/internal/profile"
 )
 
 func TestEnvStage_Name(t *testing.T) {

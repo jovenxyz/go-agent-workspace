@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/hiragram/agent-workspace/internal/docker"
-	"github.com/hiragram/agent-workspace/internal/pipeline"
-	"github.com/hiragram/agent-workspace/internal/profile"
+	"github.com/jovenxyz/go-agent-workspace/internal/docker"
+	"github.com/jovenxyz/go-agent-workspace/internal/pipeline"
+	"github.com/jovenxyz/go-agent-workspace/internal/profile"
 )
 
 // ClaudeLauncher runs Claude Code.

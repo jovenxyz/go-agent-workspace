@@ -6,12 +6,12 @@ import (
 	"os"
 	"strings"
 
-	"github.com/hiragram/agent-workspace/internal/image"
-	"github.com/hiragram/agent-workspace/internal/pipeline"
-	"github.com/hiragram/agent-workspace/internal/profile"
-	"github.com/hiragram/agent-workspace/internal/stage"
-	"github.com/hiragram/agent-workspace/internal/update"
-	"github.com/hiragram/agent-workspace/internal/version"
+	"github.com/jovenxyz/go-agent-workspace/internal/image"
+	"github.com/jovenxyz/go-agent-workspace/internal/pipeline"
+	"github.com/jovenxyz/go-agent-workspace/internal/profile"
+	"github.com/jovenxyz/go-agent-workspace/internal/stage"
+	"github.com/jovenxyz/go-agent-workspace/internal/update"
+	"github.com/jovenxyz/go-agent-workspace/internal/version"
 )
 
 // Run is the top-level entry point. Returns an exit code.

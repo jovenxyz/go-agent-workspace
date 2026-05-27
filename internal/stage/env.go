@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/hiragram/agent-workspace/internal/envfile"
-	"github.com/hiragram/agent-workspace/internal/pipeline"
+	"github.com/jovenxyz/go-agent-workspace/internal/envfile"
+	"github.com/jovenxyz/go-agent-workspace/internal/pipeline"
 )
 
 const (

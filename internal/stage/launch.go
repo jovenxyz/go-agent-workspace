@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hiragram/agent-workspace/internal/launcher"
-	"github.com/hiragram/agent-workspace/internal/pipeline"
-	"github.com/hiragram/agent-workspace/internal/profile"
+	"github.com/jovenxyz/go-agent-workspace/internal/launcher"
+	"github.com/jovenxyz/go-agent-workspace/internal/pipeline"
+	"github.com/jovenxyz/go-agent-workspace/internal/profile"
 )
 
 // LaunchStage selects and executes the appropriate launcher.
